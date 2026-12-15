@@ -1,0 +1,13 @@
+.vscode/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+audios/
+videos_rag/
+chunks/
+merged_chunks/
+*.joblib
+response.txt
+prompt.txt
