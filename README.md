@@ -1,10 +1,14 @@
-# RAG Project – Video Course QA Assistant
+# Video Course Q&A with Retrieval-Augmented Generation
 
-## Brief Summary
+Ask a question about course videos and get a response with time ranges to check against the source. The pipeline uses Whisper for Hindi-to-English transcription, BGE-M3 embeddings for retrieval and Llama 3.2 for the answer.
 
-A **Retrieval-Augmented Generation (RAG) pipeline** that enables natural language Q&A over video course content. The system extracts audio from videos, transcribes speech, creates searchable embeddings, and uses similarity search with an LLM to answer questions about course content—including which videos contain answers and approximate timestamps.
+## Start here
 
----
+- [Prepare audio](vid_to_mp3.py) and [transcribe it](mp3_to_json.py).
+- [Merge segments](merge_chunks.py) and [build the embedding index](json_to_embeddings.py).
+- [Rank matching segments and generate a response](process_incoming.py).
+
+Use your own permitted material and build the index locally before querying. The query script loads a Joblib file, so only use an index you trust. The current script writes the latest answer to `response.txt`.
 
 ## Detailed Overview
 
@@ -340,4 +344,3 @@ python process_incoming.py
 - **Storage**: `embedded_chunks.joblib` contains the complete searchable index
 
 ---
-
